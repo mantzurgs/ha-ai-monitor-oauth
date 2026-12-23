@@ -1,9 +1,9 @@
 {
   "client_id": "https://mantzurgs.github.io/ha-ai-monitor-oauth/oauth/metadata.json",
-  "client_name": "Home Assistant AI Monitor",
-  "application_type": "native",
+  "client_name": "HA AI Monitor",
+  "application_type": "web",
   "redirect_uris": [
-    "http://192.168.86.85:8099/oauth/callback"
+    "https://mantzurgs.github.io/ha-ai-monitor-oauth/oauth/callback.html"
   ],
   "grant_types": [
     "authorization_code",
