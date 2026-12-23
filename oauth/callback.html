@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HA AI Monitor OAuth callback</title>
+<style>body{font:16px system-ui;max-width:760px;margin:40px auto;padding:0 18px}input{width:100%;padding:10px;margin:8px 0}button{padding:10px 16px}code{overflow-wrap:anywhere}</style></head>
+<body>
+<h1>Home Assistant authorization received</h1>
+<p>Copy the authorization code and state into the HA AI Monitor page that started this login.</p>
+<label>Authorization code</label><input id="code" readonly>
+<button onclick="copy('code')">Copy code</button>
+<label>State</label><input id="state" readonly>
+<button onclick="copy('state')">Copy state</button>
+<p id="error"></p>
+<script>
+const p=new URLSearchParams(location.search);
+document.getElementById('code').value=p.get('code')||'';
+document.getElementById('state').value=p.get('state')||'';
+if(p.get('error')) document.getElementById('error').textContent=p.get('error')+': '+(p.get('error_description')||'');
+async function copy(id){const el=document.getElementById(id);await navigator.clipboard.writeText(el.value);}
+</script>
+</body></html>
